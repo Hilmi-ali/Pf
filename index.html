@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hilmi Haidar Ali - Portfolio</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg2: #161b22;
+      --text: #e6edf3;
+      --accent: #00d8ff;
+      --accent2: #7f5af0;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(22, 27, 34, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      z-index: 1000;
+      border-bottom: 1px solid #222;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a.active {
+      background: var(--accent);
+      color: #000;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 120px 20px 60px;
+      max-width: 1000px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
+    #home h1 {
+      font-size: 48px;
+      color: var(--accent);
+    }
+
+    #home p {
+      font-size: 20px;
+      max-width: 600px;
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .skill-box {
+      background: var(--bg2);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      border-left: 4px solid var(--accent2);
+      transition: 0.3s;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-5px);
+      border-left-color: var(--accent);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--bg2);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+      transition: 0.3s;
+      border: 1px solid #222;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      border-color: var(--accent);
+    }
+
+    #contact p {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#home" id="tab-home">Home</a>
+      <a href="#skill" id="tab-skill">Skill</a>
+      <a href="#portfolio" id="tab-portfolio">Portfolio</a>
+      <a href="#contact" id="tab-contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:40px;">
+      <div style="flex:1;min-width:280px;">
+        <h1>Hilmi Haidar Ali</h1>
+        <p style="font-size:22px;color:var(--accent);font-weight:600;">Web Developer • Data Entry</p>
+        <a href="/public/cv.pdf" download style="display:inline-block;margin-top:15px;background:var(--accent2);padding:10px 20px;border-radius:8px;color:white;text-decoration:none;font-weight:600;">Download CV</a>
+     </div>
+
+      <div style="flex:1;min-width:260px;text-align:center;">
+        <img src="/public/ProfilePicture.jpg" alt="avatar" style="width:240px;height:240px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);box-shadow:0 0 20px rgba(0,0,0,0.4);" />
+        <div style="margin-top:15px;display:flex;justify-content:center;gap:20px;font-size:30px;">
+          <a href="https://instagram.com/hielmiali" target="_blank" style="color:var(--accent);text-decoration:none;display:flex;align-items:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3h10zm-5 3c-2.757 0-5 2.243-5 5s2.243 5 5 5 5-2.243 5-5-2.243-5-5-5zm0 2c1.654 0 3 1.346 3 3s-1.346 3-3 3-3-1.346-3-3 1.346-3 3-3zm4.5-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/Hilmi-ali" target="_blank" style="color:var(--accent);text-decoration:none;display:flex;align-items:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.648.5.5 5.648.5 12c0 5.086 3.292 9.387 7.868 10.907.575.105.785-.25.785-.558 0-.275-.01-1.003-.015-1.97-3.2.695-3.878-1.543-3.878-1.543-.523-1.33-1.278-1.685-1.278-1.685-1.045-.714.08-.699.08-.699 1.157.082 1.766 1.188 1.766 1.188 1.028 1.762 2.695 1.253 3.35.958.105-.745.402-1.253.732-1.542-2.553-.29-5.238-1.277-5.238-5.683 0-1.255.453-2.282 1.194-3.087-.12-.291-.52-1.462.114-3.048 0 0 .978-.313 3.2 1.18a11.1 11.1 0 012.915-.392c.99.005 1.986.134 2.915.392 2.22-1.493 3.197-1.18 3.197-1.18.636 1.586.236 2.757.116 3.048.744.805 1.193 1.832 1.193 3.087 0 4.416-2.69 5.389-5.253 5.673.41.352.78 1.047.78 2.112 0 1.526-.014 2.756-.014 3.132 0 .31.207.67.79.556C20.21 21.383 23.5 17.082 23.5 12c0-6.352-5.148-11.5-11.5-11.5z"/></svg>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skill">
+    <h2>Keahlian Utama</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:25px;margin-top:25px;">
+      <div class="skill-box" style="border-left-color:#00d8ff;">ReactJS</div>
+      <div class="skill-box" style="border-left-color:#f7df1e;">JavaScript</div>
+      <div class="skill-box" style="border-left-color:#ff5722;">Firebase</div>
+      <div class="skill-box" style="border-left-color:#2965f1;">CSS</div>
+      <div class="skill-box" style="border-left-color:#e44d26;">HTML</div>
+      <div class="skill-box" style="border-left-color:#7f5af0;">UI / UX</div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+  <h2>Portfolio</h2>
+
+  <style>
+    /* Tabs Modern */
+    .portfolio-tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      background: linear-gradient(135deg, #111, #1a1f29);
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .ptab {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      background: #161b22;
+      color: var(--text);
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .ptab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+      transform: scale(1.03);
+    }
+
+    /* Content */
+    .pcontent { display: none; animation: fade 0.6s ease; }
+    .pcontent.active { display: block; }
+
+    @keyframes fade { from { opacity:0; transform: translateY(10px);} to {opacity:1; transform: translateY(0);} }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .p-card {
+      background: linear-gradient(145deg, #0f131a, #1b222d);
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
+      transition: 0.3s;
+      border: 1px solid #222;
+      font-weight: 600;
+    }
+    .p-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(0,200,255,0.3);
+    }
+
+    /* Slider */
+    .slider {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+      border-radius: 14px;
+      margin-top: 20px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      background: linear-gradient(145deg, #0f131a, #1b222d);
+      opacity: 0;
+      transition: opacity 1s ease;
+      border-radius: 14px;
+    }
+    .slide.active { opacity: 1; }
+
+    
+  </style>
+
+  <div class="portfolio-tabs">
+    <button class="ptab active" data-target="proj">Projects</button>
+    <button class="ptab" data-target="uiux">UI / UX</button>
+    <button class="ptab" data-target="cert">Certificate</button>
+  </div>
+
+  <div class="portfolio-content">
+    <div id="proj" class="pcontent active">
+      <div class="card-grid">
+        <div class="p-card">
+          <a href="https://simpanapp.vercel.app" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600;">Simpan-SMK Dipo</a>
+          <p>Sistem aplikasi berbasis web untuk pembuatan & pembayaran tagihan SMK Diponegoro Cipari</p>
+        </div>
+
+        <div class="p-card">
+          <a href="" style="opacity:0.8;">Aplikasi Reservasi Lapangan Futsal - Skripsi</a>
+          <p>Aplikasi Android yang memudahkan pengguna untuk memesan lapangan futsal langsung dari HP. Pengguna bisa cek jadwal kosong, booking lapangan, dan dapat konfirmasi langsung tanpa harus datang atau chat admin.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="uiux" class="pcontent">
+      <div class="slider">
+        <div class="slide active">
+        <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/design/Lg8WDNDP33ArGXMx98ezAI/MOV-App?node-id=0-1&embed-host=share" allowfullscreen></iframe> 
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div id="uiux" class="pcontent">
+      <div class="slider">
+        <div class="slide active">UIUX Design 1</div>
+        <div class="slide">UIUX Design 2</div>
+        <div class="slide">UIUX Design 3</div>
+      </div>
+    </div>
+
+    <div id="cert" class="pcontent">
+      <div class="card-grid">
+        <div class="p-card" style="background:url('public/5210411382_Sertifikat_251207_150126.jpg') center/cover no-repeat; height:180px; position:relative; display:flex; align-items:flex-end; padding:15px;"> 
+          <p style="background:rgba(0,0,0,0.6); padding:6px 10px; border-radius:6px;">Big Data</p>
+        </div>
+
+        <div class="p-card" style="background:url('public/sertifikat-skill-akademi.png') center/cover no-repeat; height:180px; position:relative; display:flex; align-items:flex-end; padding:15px;"> 
+          <p style="background:rgba(0,0,0,0.6); padding:6px 10px; border-radius:6px;">Rest API with Express & MongoDB</p>
+        </div>
+
+        <div class="p-card" style="background:url('public/prograte.jpg') center/cover no-repeat; height:180px; position:relative; display:flex; align-items:flex-end; padding:15px;"> 
+          <p style="background:rgba(0,0,0,0.6); padding:6px 10px; border-radius:6px;">Python Course</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Tab Switch */
+    document.querySelectorAll('.ptab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.pcontent').forEach(c => c.classList.remove('active'));
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    /* Auto Slider */
+    let idx = 0;
+    const slides = document.querySelectorAll('#uiux .slide');
+    setInterval(() => {
+      slides.forEach(s => s.classList.remove('active'));
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 3000);
+  </script>
+</section>
+
+  <section id="contact">
+    <h2>Hubungi Saya</h2>
+    <p>Email: hlmhdrali24@gmail.com</p>
+    <p>Github: https://github.com/Hilmi-ali</p>
+    <p>WhatsApp: 082223954383</p>
+    <p>Terbuka untuk project, kolaborasi, dan pekerjaan freelance.</p>
+  </section>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        if (top >= sec.offsetTop - 200) current = sec.getAttribute("id");
+        if (top + window.innerHeight > sec.offsetTop + 100) sec.classList.add("visible");
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
